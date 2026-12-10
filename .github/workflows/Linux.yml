@@ -82,9 +82,8 @@ jobs:
       - name: Upload Result
         uses: actions/upload-artifact@v4
         with:
-          # Добавляем версию ОС, чтобы избежать конфликта (409)
           name: memtest-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.compiler }}
           path: |
-            build/i586/memtest*
-            build/x86_64/memtest*
-            build/loongarch64/memtest*
+            build/*/memtest*.efi
+            build/*/memtest*.bin
+            build/*/memtest*.iso
