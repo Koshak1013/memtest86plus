@@ -79,3 +79,11 @@ jobs:
             exit 0
           fi
           make -j 2 CC="${{matrix.compiler}}" iso
+      - name: Upload Result
+        uses: actions/upload-artifact@v4
+        with:
+          name: memtest-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.compiler }}
+          path: |
+            build/*/memtest*.efi
+            build/*/memtest*.bin
+            build/*/memtest*.iso
