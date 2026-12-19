@@ -85,7 +85,7 @@ uintptr_t       num_pages_to_test = 0;
 
 cpu_mode_t      cpu_mode = PAR;
 
-error_mode_t    error_mode = ERROR_MODE_NONE;
+error_mode_t    error_mode = ERROR_MODE_SUMMARY;
 
 cpu_state_t     cpu_state[MAX_CPUS];
 
@@ -95,7 +95,7 @@ bool            exclude_smtcores   = true;
 
 bool            smp_enabled        = true;
 
-bool            enable_big_status  = true;
+bool            enable_big_status  = false;
 bool            enable_trace       = false;
 
 bool            enable_temp_cpu    = true;
@@ -109,8 +109,8 @@ bool            enable_numa        = true;
 
 bool            enable_ecc_polling = false;
 
-bool            pause_at_start     = true;
-bool            dark_mode          = false;
+bool            pause_at_start     = false;
+bool            dark_mode          = true;
 
 power_save_t    power_save         = POWER_SAVE_HIGH;
 
@@ -1037,7 +1037,9 @@ void config_init(void)
 
     cpu_mode = PAR;
 
-    error_mode = ERROR_MODE_ADDRESS;
+    error_mode = ERROR_MODE_SUMMARY;
+
+	parse_test_list("0,2,3,4,5,6,8");
 
     for (int i = 0; i < MAX_CPUS; i++) {
         cpu_state[i] = CPU_STATE_ENABLED;
